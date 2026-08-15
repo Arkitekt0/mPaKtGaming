@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>mPaKt Gaming | Gaming Powered by Academia</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- META -->
+    <meta name="description" content="mPaKt Gaming — Competitive gaming forged from the cosmic impact, the flood, and the rise of knowledge. Gaming powered by academia.">
+
+    <!-- FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ---------------------------------------------------------
+           GLOBAL RESET
+        --------------------------------------------------------- */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            background: #05060a;
+            font-family: 'Inter', sans-serif;
+            color: #e5e7eb;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ---------------------------------------------------------
+           COLOR PALETTE (Impact / Flood / Knowledge)
+        --------------------------------------------------------- */
+        :root {
+            --impact-orange: #ff7b2c;
+            --impact-red: #ff3b3b;
+            --impact-gold: #ffc857;
+
+            --flood-cyan: #2dd4ff;
+            --flood-blue: #005f99;
+            --flood-deep: #00334d;
+
+            --knowledge-violet: #7c3aed;
+            --knowledge-teal: #22c55e;
+
+            --dark-bg: #05060a;
+            --panel-bg: rgba(15, 23, 42, 0.85);
+        }
+
+        /* ---------------------------------------------------------
+           HEADER
+        --------------------------------------------------------- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+            background: rgba(5, 6, 10, 0.85);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--impact-orange),
+                var(--impact-red),
+                var(--impact-gold),
+                var(--flood-cyan),
+                var(--knowledge-violet),
+                var(--impact-orange)
+            );
+            box-shadow: 0 0 20px rgba(255, 123, 44, 0.8);
+            animation: pulse 3s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { box-shadow: 0 0 12px rgba(255, 123, 44, 0.6); }
+            to { box-shadow: 0 0 24px rgba(255, 123, 44, 1); }
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            position: relative;
+            padding-bottom: 0.25rem;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(
+                to right,
+                var(--impact-orange),
+                var(--flood-cyan),
+                var(--knowledge-violet)
+            );
+            transition: width 0.25s ease-out;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ---------------------------------------------------------
+           HERO SECTION
+        --------------------------------------------------------- */
+        .hero {
+            position: relative;
+            padding: 5rem 1.5rem 6rem;
+            overflow: hidden;
+        }
+
+        /* Cosmic background */
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 0%, rgba(255, 123, 44, 0.25), transparent 60%),
+                radial-gradient(circle at 80% 10%, rgba(45, 212, 255, 0.25), transparent 60%),
+                radial-gradient(circle at 50% 100%, rgba(124, 58, 237, 0.25), transparent 60%);
+            opacity: 0.7;
+            z-index: -1;
+        }
+
+        .hero-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .impact {
+            background: linear-gradient(to right, var(--impact-orange), var(--impact-red), var(--impact-gold));
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .flood {
+            background: linear-gradient(to right, var(--flood-cyan), var(--flood-blue));
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .knowledge {
+            background: linear-gradient(to right, var(--knowledge-violet), var(--knowledge-teal));
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-sub {
+            font-size: 1rem;
+            max-width: 40rem;
+            margin-bottom: 2rem;
+            color: #cbd5e1;
+        }
+
+        .motto {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: var(--impact-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.6rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s ease-out;
+        }
+
+        .btn-primary {
+            background: linear-gradient(
+                135deg,
+                var(--impact-orange),
+                var(--impact-red),
+                var(--impact-gold)
+            );
+            color: #05060a;
+            box-shadow: 0 0 20px rgba(255, 123, 44, 0.8);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Right visual */
+        .hero-visual {
+            position: relative;
+            width: 100%;
+            height: 360px;
+        }
+
+        .impact-core {
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background:
+                radial-gradient(circle at 30% 0%, var(--impact-gold), transparent 55%),
+                radial-gradient(circle at 70% 20%, var(--impact-orange), transparent 55%),
+                radial-gradient(circle at 50% 100%, var(--flood-blue), transparent 55%);
+            box-shadow:
+                0 0 40px rgba(255, 123, 44, 0.8),
+                0 0 80px rgba(45, 212, 255, 0.5);
+            animation: spin 18s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* ---------------------------------------------------------
+           SECTION: ORIGIN STORY (Arkitekt Parallel)
+        --------------------------------------------------------- */
+        .origin {
+            padding: 5rem 1.5rem;
+            background: #07080f;
+        }
+
+        .origin-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .origin-panel {
+            background: var(--panel-bg);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .origin-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .origin-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        /* ---------------------------------------------------------
+           FOOTER
+        --------------------------------------------------------- */
+        footer {
+            padding: 2rem 1.5rem;
+            background: #020308;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        /* ---------------------------------------------------------
+           RESPONSIVE
+        --------------------------------------------------------- */
+        @media (max-width: 900px) {
+            nav { display: none; }
+
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-visual {
+                margin-top: 2rem;
+            }
+
+            .origin-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav-inner">
+        <div class="logo">
+            <div class="logo-mark"></div>
+            <div class="logo-text">mPaKt Gaming</div>
+        </div>
+
+        <nav>
+            <a href="#impact">Impact</a>
+            <a href="#flood">Flood</a>
+            <a href="#knowledge">Knowledge</a>
+            <a href="#origin">Origin</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-inner">
+        <div>
+            <h1 class="hero-title">
+                Competitive Gaming Forged in the  
+                <span class="impact">Impact</span>,  
+                the <span class="flood">Flood</span>,  
+                and the <span class="knowledge">Knowledge</span>.
+            </h1>
+
+            <p class="hero-sub">
+                mPaKt Gaming is built on the cosmic moment the asteroid struck — igniting oceans,
+                flooding the world with raw potential, and seeding the knowledge that powers competitive mastery.
+            </p>
+
+            <div class="motto">Gaming Powered by Academia.</div>
+
+            <div class="hero-buttons">
+                <button class="btn btn-primary">Enter the Impact</button>
+                <button class="btn btn-secondary">Learn the Origin</button>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="impact-core"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ORIGIN STORY -->
+<section class="origin" id="origin">
+    <div class="origin-inner">
+        <div class="origin-panel">
+            <h2 class="origin-title">The Arkitekt Parallel</h2>
+            <p class="origin-text">
+                mPaKt Gaming is part of Arkitekt Creations — a brand built on the idea that the ark was the first microchip,
+                a vessel of preserved knowledge, data, and human potential.  
+                <br><br>
+                Just as the ark carried life into a new world, mPaKt Gaming carries competitive players into a new era of
+                academic‑powered strategy, cosmic storytelling, and high‑performance gameplay.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div>© 2026 mPaKt Gaming — A division of Arkitekt Creations</div>
+        <div>La Junta, Colorado</div>
+    </div>
+</footer>
+
+</body>
+</html>
