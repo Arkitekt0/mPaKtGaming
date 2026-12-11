@@ -6,426 +6,793 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- META -->
-    <meta name="description" content="mPaKt Gaming — Competitive gaming forged from the cosmic impact, the flood, and the rise of knowledge. Gaming powered by academia.">
+    <meta name="description" content="mPaKt Gaming: Gaming powered by academia. Strategy, curiosity, live streams, and focused gameplay.">
 
     <!-- FONTS -->
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&amp;family=Inter:wght@300;400;600&amp;display=swap" rel="stylesheet">
 
-    <style>
-        /* ---------------------------------------------------------
-           GLOBAL RESET
-        --------------------------------------------------------- */
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html, body {
-            height: 100%;
-            background: #05060a;
-            font-family: 'Inter', sans-serif;
-            color: #e5e7eb;
-            overflow-x: hidden;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        /* ---------------------------------------------------------
-           COLOR PALETTE (Impact / Flood / Knowledge)
-        --------------------------------------------------------- */
-        :root {
-            --impact-orange: #ff7b2c;
-            --impact-red: #ff3b3b;
-            --impact-gold: #ffc857;
-
-            --flood-cyan: #2dd4ff;
-            --flood-blue: #005f99;
-            --flood-deep: #00334d;
-
-            --knowledge-violet: #7c3aed;
-            --knowledge-teal: #22c55e;
-
-            --dark-bg: #05060a;
-            --panel-bg: rgba(15, 23, 42, 0.85);
-        }
-
-        /* ---------------------------------------------------------
-           HEADER
-        --------------------------------------------------------- */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            backdrop-filter: blur(12px);
-            background: rgba(5, 6, 10, 0.85);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .nav-inner {
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 1rem 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .logo-mark {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: conic-gradient(
-                var(--impact-orange),
-                var(--impact-red),
-                var(--impact-gold),
-                var(--flood-cyan),
-                var(--knowledge-violet),
-                var(--impact-orange)
-            );
-            box-shadow: 0 0 20px rgba(255, 123, 44, 0.8);
-            animation: pulse 3s infinite alternate;
-        }
-
-        @keyframes pulse {
-            from { box-shadow: 0 0 12px rgba(255, 123, 44, 0.6); }
-            to { box-shadow: 0 0 24px rgba(255, 123, 44, 1); }
-        }
-
-        .logo-text {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        nav {
-            display: flex;
-            gap: 1.5rem;
-        }
-
-        nav a {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            position: relative;
-            padding-bottom: 0.25rem;
-        }
-
-        nav a::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 0%;
-            height: 2px;
-            background: linear-gradient(
-                to right,
-                var(--impact-orange),
-                var(--flood-cyan),
-                var(--knowledge-violet)
-            );
-            transition: width 0.25s ease-out;
-        }
-
-        nav a:hover::after {
-            width: 100%;
-        }
-
-        /* ---------------------------------------------------------
-           HERO SECTION
-        --------------------------------------------------------- */
-        .hero {
-            position: relative;
-            padding: 5rem 1.5rem 6rem;
-            overflow: hidden;
-        }
-
-        /* Cosmic background */
-        .hero::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(circle at 20% 0%, rgba(255, 123, 44, 0.25), transparent 60%),
-                radial-gradient(circle at 80% 10%, rgba(45, 212, 255, 0.25), transparent 60%),
-                radial-gradient(circle at 50% 100%, rgba(124, 58, 237, 0.25), transparent 60%);
-            opacity: 0.7;
-            z-index: -1;
-        }
-
-        .hero-inner {
-            max-width: 1300px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .hero-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2.4rem, 5vw, 3.8rem);
-            line-height: 1.1;
-            margin-bottom: 1rem;
-        }
-
-        .impact {
-            background: linear-gradient(to right, var(--impact-orange), var(--impact-red), var(--impact-gold));
-            -webkit-background-clip: text;
-            color: transparent;
-        }
-
-        .flood {
-            background: linear-gradient(to right, var(--flood-cyan), var(--flood-blue));
-            -webkit-background-clip: text;
-            color: transparent;
-        }
-
-        .knowledge {
-            background: linear-gradient(to right, var(--knowledge-violet), var(--knowledge-teal));
-            -webkit-background-clip: text;
-            color: transparent;
-        }
-
-        .hero-sub {
-            font-size: 1rem;
-            max-width: 40rem;
-            margin-bottom: 2rem;
-            color: #cbd5e1;
-        }
-
-        .motto {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 2rem;
-            color: var(--impact-gold);
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 0.8rem 1.6rem;
-            border-radius: 999px;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            cursor: pointer;
-            border: none;
-            transition: transform 0.2s ease-out;
-        }
-
-        .btn-primary {
-            background: linear-gradient(
-                135deg,
-                var(--impact-orange),
-                var(--impact-red),
-                var(--impact-gold)
-            );
-            color: #05060a;
-            box-shadow: 0 0 20px rgba(255, 123, 44, 0.8);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .btn-secondary:hover {
-            transform: translateY(-3px);
-        }
-
-        /* Right visual */
-        .hero-visual {
-            position: relative;
-            width: 100%;
-            height: 360px;
-        }
-
-        .impact-core {
-            position: absolute;
-            width: 260px;
-            height: 260px;
-            border-radius: 50%;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            background:
-                radial-gradient(circle at 30% 0%, var(--impact-gold), transparent 55%),
-                radial-gradient(circle at 70% 20%, var(--impact-orange), transparent 55%),
-                radial-gradient(circle at 50% 100%, var(--flood-blue), transparent 55%);
-            box-shadow:
-                0 0 40px rgba(255, 123, 44, 0.8),
-                0 0 80px rgba(45, 212, 255, 0.5);
-            animation: spin 18s linear infinite;
-        }
-
-        @keyframes spin {
-            from { transform: translate(-50%, -50%) rotate(0deg); }
-            to { transform: translate(-50%, -50%) rotate(360deg); }
-        }
-
-        /* ---------------------------------------------------------
-           SECTION: ORIGIN STORY (Arkitekt Parallel)
-        --------------------------------------------------------- */
-        .origin {
-            padding: 5rem 1.5rem;
-            background: #07080f;
-        }
-
-        .origin-inner {
-            max-width: 1300px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-        }
-
-        .origin-panel {
-            background: var(--panel-bg);
-            padding: 2rem;
-            border-radius: 1rem;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .origin-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-        }
-
-        .origin-text {
-            font-size: 1rem;
-            line-height: 1.6;
-            color: #cbd5e1;
-        }
-
-        /* ---------------------------------------------------------
-           FOOTER
-        --------------------------------------------------------- */
-        footer {
-            padding: 2rem 1.5rem;
-            background: #020308;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .footer-inner {
-            max-width: 1300px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1rem;
-            font-size: 0.85rem;
-            color: #94a3b8;
-        }
-
-        /* ---------------------------------------------------------
-           RESPONSIVE
-        --------------------------------------------------------- */
-        @media (max-width: 900px) {
-            nav { display: none; }
-
-            .hero-inner {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .hero-visual {
-                margin-top: 2rem;
-            }
-
-            .origin-inner {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <!-- EXTERNAL STYLESHEET -->
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-<header>
+<header class="site-header">
     <div class="nav-inner">
-        <div class="logo">
-            <div class="logo-mark"></div>
-            <div class="logo-text">mPaKt Gaming</div>
-        </div>
+        <a href="#top" class="logo">
+            <span class="logo-mark" aria-hidden="true"></span>
+            <span class="logo-text">mPaKt Gaming</span>
+        </a>
 
-        <nav>
-            <a href="#origin">Origin</a>
+        <nav aria-label="Primary Navigation">
+            <a href="#philosophy">Philosophy</a>
+            <a href="#watch">Watch</a>
             <a href="#contact">Contact</a>
         </nav>
     </div>
 </header>
 
-<!-- HERO -->
-<section class="hero">
-    <div class="hero-inner">
-        <div>
-            <h1 class="hero-title">
-                Gaming forged with&nbsp; <span class="knowledge">Knowledge</span>.
-            </h1>
+<main id="top">
+    <!-- HERO: REAL-TEXTURE OCEANIC IMPACT STAGE -->
+    <section class="hero" id="heroSection">
+        <div class="hero-sky-texture" aria-hidden="true"></div>
+        <div class="hero-atmosphere" aria-hidden="true"></div>
 
-            <p class="hero-sub">
-          We are not just gaming, we are learning, evolving, and creating.&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; </p>
+        <div class="hero-inner">
+            <div class="hero-copy">
+                <h1 class="hero-title">
+                    Gaming <span class="impact-text">Forged</span> with <span class="knowledge-text">Knowledge</span>.
+                </h1>
 
-            <div class="motto">Gaming Powered by Academia.</div>
+                <p class="hero-sub">
+                    We are not just gaming. We are learning, evolving, and creating.
+                </p>
 
-            <div class="hero-buttons">
-                <button class="btn btn-primary">Enter the Impact</button>
-                <button class="btn btn-secondary">Learn the Origin</button>
+                <div class="motto">Gaming Powered by Academia.</div>
+
+                <div class="hero-buttons">
+                    <a href="#watch" class="btn btn-primary">Enter the Impact</a>
+                    <a href="#philosophy" class="btn btn-secondary">Our Philosophy</a>
+                </div>
+            </div>
+
+            <!-- REAL-TEXTURE DETONATION VIEWPORT -->
+            <div class="hero-visual" aria-hidden="true">
+                <div class="visual-frame">
+                    <div class="impact-stage" id="impactStage">
+                        <canvas class="impact-canvas" id="impactCanvas" width="640" height="440"></canvas>
+                        <div class="impact-grade"></div>
+                    </div>
+                </div>
             </div>
         </div>
+    </section>
 
-        <div class="hero-visual">
-            <div class="impact-core"></div>
-        </div>
+    <!-- CURVED SHOCKWAVE HORIZON DIVIDER -->
+    <div class="horizon-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="horizonRim" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#37a3ad" stop-opacity="0.1"/>
+                    <stop offset="32%" stop-color="#37a3ad" stop-opacity="0.52"/>
+                    <stop offset="50%" stop-color="#f2b866" stop-opacity="0.82"/>
+                    <stop offset="68%" stop-color="#e86f30" stop-opacity="0.56"/>
+                    <stop offset="100%" stop-color="#2f5ce0" stop-opacity="0.16"/>
+                </linearGradient>
+            </defs>
+            <path d="M0,72 Q720,-12 1440,72 L1440,80 L0,80 Z" fill="#0d1624"/>
+            <path d="M0,72 Q720,-12 1440,72" fill="none" stroke="url(#horizonRim)" stroke-width="2.2"/>
+        </svg>
     </div>
-</section>
 
-<!-- ORIGIN STORY -->
-<section class="origin" id="origin">
-    <div class="origin-inner">
-      <div class="origin-panel">
-        <h2 class="origin-title">The Arkitekt Parallel</h2>
-          <p class="origin-text">
-        mPaKt Gaming integrates play learning and curiosity into a space designed for everyone. We believe gaming is not only about skill, it is also about understanding strategy, improving decision making, and building knowledge that supports each player's personal growth, whether they enjoy competition or prefer a more relaxed experience.&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </p>
+    <!-- PHILOSOPHY -->
+    <section class="philosophy" id="philosophy">
+        <div class="water-surface-overlay" aria-hidden="true"></div>
+        <svg class="shock-backdrop" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="720" cy="0" r="240" stroke="#e86f30" stroke-width="1"/>
+            <circle cx="720" cy="0" r="420" stroke="#37a3ad" stroke-width="1"/>
+            <circle cx="720" cy="0" r="620" stroke="#6388f7" stroke-width="1" stroke-dasharray="6 10"/>
+            <circle cx="720" cy="0" r="820" stroke="#37a3ad" stroke-width="1" opacity="0.6"/>
+        </svg>
+
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Philosophy</div>
+                <h2 class="section-heading">Play With Intention</h2>
+                <p class="section-lead">
+                    Every match, raid, and walkthrough is a system worth understanding.
+                </p>
+            </div>
+
+            <div class="philosophy-feature">
+                <p>
+                    mPaKt Gaming integrates play, learning, and curiosity into a space designed for everyone. Gaming is not only about reflexes or mechanical skill; it is also about understanding strategy, sharpening decision-making, and building knowledge that supports personal growth, whether you thrive on competition or prefer a more relaxed experience.
+                </p>
+            </div>
+
+            <div class="pillars-grid">
+                <article class="pillar-card">
+                    <div class="pillar-marker marker-kinetic" aria-hidden="true"></div>
+                    <h3>Kinetic Focus</h3>
+                    <p>
+                        High-tempo competitive runs and Battle Royale challenges where split-second judgment and composure decide the outcome.
+                    </p>
+                </article>
+
+                <article class="pillar-card">
+                    <div class="pillar-marker marker-knowledge" aria-hidden="true"></div>
+                    <h3>Adaptive Strategy</h3>
+                    <p>
+                        Reading shifting encounters, studying mechanics, and evolving playstyles so every setback becomes usable insight.
+                    </p>
+                </article>
+
+                <article class="pillar-card">
+                    <div class="pillar-marker marker-craft" aria-hidden="true"></div>
+                    <h3>Curated Walkthroughs</h3>
+                    <p>
+                        Clean, no-commentary dungeon runs and focused gameplay archives built for players who appreciate clarity and craft.
+                    </p>
+                </article>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
+
+    <!-- CHANNELS & CONTACT -->
+    <section class="channels" id="watch">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Streams &amp; Community</div>
+                <h2 class="section-heading">Join the Session</h2>
+                <p class="section-lead">
+                    Catch live streams, explore full walkthrough archives, or connect directly with mPaKt Gaming.
+                </p>
+            </div>
+
+            <div class="connect-grid" id="contact">
+                <div class="connect-card">
+                    <div>
+                        <h3>Twitch Live</h3>
+                        <p>Live gameplay, competitive series, and real-time sessions in motion.</p>
+                    </div>
+                    <a href="https://www.twitch.tv/arkitekt22" target="_blank" rel="noopener noreferrer" class="connect-link">Watch on Twitch &rarr;</a>
+                </div>
+
+                <div class="connect-card">
+                    <div>
+                        <h3>YouTube Archive</h3>
+                        <p>No-commentary dungeon walkthroughs, raids, and curated gameplay series.</p>
+                    </div>
+                    <a href="https://www.youtube.com/@mPaKtGaming" target="_blank" rel="noopener noreferrer" class="connect-link">Subscribe on YouTube &rarr;</a>
+                </div>
+
+                <div class="connect-card">
+                    <div>
+                        <h3>Gaming Inquiries</h3>
+                        <p>Reach out for collaborations, community questions, or mPaKt Gaming inquiries.</p>
+                    </div>
+                    <a href="mailto:mpaktgaming@gmail.com" class="connect-link">mpaktgaming@gmail.com &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
 
 <!-- FOOTER -->
 <footer>
     <div class="footer-inner">
-        <div>© 2026 mPaKt Gaming — A division of Arkitekt Creations</div>
+        <div class="footer-mark">
+            <svg class="footer-emblem" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="#37a3ad" stroke-width="1.3" stroke-dasharray="3 2"/>
+                <circle cx="12" cy="12" r="4.5" stroke="#e86f30" stroke-width="1.5"/>
+                <circle cx="12" cy="12" r="1.8" fill="#f2b866"/>
+            </svg>
+            <span>&copy; 2026 mPaKt Gaming</span>
+        </div>
         <div>La Junta, Colorado</div>
     </div>
 </footer>
+
+<!-- REAL-TEXTURE OCEANIC IMPACT ENGINE -->
+<script>
+(function () {
+    "use strict";
+
+    var ASSET_PATHS = {
+        water: "assets/images/water-color.jpg",
+        nightSky: "assets/textures/NightSkyHDRI008_2K_TONEMAPPED.jpg",
+        lavaColor: "assets/textures/Lava004_2K-JPG_Color.jpg",
+        lavaEmission: "assets/textures/Lava004_2K-JPG_Emission.jpg"
+    };
+
+    var stage = document.getElementById("impactStage");
+    var canvas = document.getElementById("impactCanvas");
+    if (!stage || !canvas) return;
+
+    var ctx = canvas.getContext("2d", { alpha: false });
+    if (!ctx) return;
+
+    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var W = 640;
+    var H = 440;
+    var GX = 320;
+    var GY = 322;
+    var CYCLE = 7.8;
+
+    var inView = true;
+    var rafId = null;
+    var startTime = performance.now();
+
+    /* Cached texture resources (downscaled once for smooth 60fps rendering) */
+    var waterPattern = null;
+    var nightSkyCache = null;
+    var lavaAshSprites = [];
+    var lavaFireSprites = [];
+
+    /* -------------------------------------------------------
+       1. FALLBACK VOLUMETRIC SPRITES (INSTANT FIRST PAINT)
+    ------------------------------------------------------- */
+    function makeRadialSprite(stops) {
+        var c = document.createElement("canvas");
+        c.width = 96;
+        c.height = 96;
+        var sctx = c.getContext("2d");
+        var g = sctx.createRadialGradient(48, 48, 2, 48, 48, 46);
+        for (var i = 0; i < stops.length; i++) {
+            g.addColorStop(stops[i][0], stops[i][1]);
+        }
+        sctx.fillStyle = g;
+        sctx.fillRect(0, 0, 96, 96);
+        return c;
+    }
+
+    var sprWhiteHot = makeRadialSprite([
+        [0.0, "rgba(255, 253, 242, 0.96)"],
+        [0.24, "rgba(255, 232, 165, 0.75)"],
+        [0.6, "rgba(255, 148, 52, 0.28)"],
+        [1.0, "rgba(255, 110, 30, 0)"]
+    ]);
+
+    var sprFireGold = makeRadialSprite([
+        [0.0, "rgba(255, 214, 112, 0.85)"],
+        [0.36, "rgba(236, 118, 44, 0.55)"],
+        [0.74, "rgba(148, 42, 26, 0.22)"],
+        [1.0, "rgba(60, 18, 18, 0)"]
+    ]);
+
+    var sprAshFallback = makeRadialSprite([
+        [0.0, "rgba(44, 36, 48, 0.84)"],
+        [0.45, "rgba(26, 26, 40, 0.64)"],
+        [0.8, "rgba(14, 18, 30, 0.28)"],
+        [1.0, "rgba(10, 14, 24, 0)"]
+    ]);
+
+    var sprMist = makeRadialSprite([
+        [0.0, "rgba(240, 239, 234, 0.6)"],
+        [0.42, "rgba(72, 194, 204, 0.36)"],
+        [0.76, "rgba(29, 93, 103, 0.16)"],
+        [1.0, "rgba(29, 93, 103, 0)"]
+    ]);
+
+    /* Feathered circular sprite baker from 2K lava texture crops */
+    function bakeTexturedPuff(img, cropXRatio, cropYRatio, darkTint) {
+        var size = 128;
+        var c = document.createElement("canvas");
+        c.width = size;
+        c.height = size;
+        var sctx = c.getContext("2d");
+
+        var cropSize = Math.min(img.width, img.height) * 0.48;
+        var sx = Math.max(0, Math.min(img.width - cropSize, cropXRatio * img.width));
+        var sy = Math.max(0, Math.min(img.height - cropSize, cropYRatio * img.height));
+
+        sctx.drawImage(img, sx, sy, cropSize, cropSize, 0, 0, size, size);
+
+        if (darkTint) {
+            sctx.globalCompositeOperation = "multiply";
+            sctx.fillStyle = darkTint;
+            sctx.fillRect(0, 0, size, size);
+        }
+
+        /* Feather edges into a soft organic cloud volume */
+        sctx.globalCompositeOperation = "destination-in";
+        var mask = sctx.createRadialGradient(64, 64, 12, 64, 64, 62);
+        mask.addColorStop(0.0, "rgba(0, 0, 0, 1)");
+        mask.addColorStop(0.55, "rgba(0, 0, 0, 0.78)");
+        mask.addColorStop(0.84, "rgba(0, 0, 0, 0.24)");
+        mask.addColorStop(1.0, "rgba(0, 0, 0, 0)");
+        sctx.fillStyle = mask;
+        sctx.fillRect(0, 0, size, size);
+        sctx.globalCompositeOperation = "source-over";
+        return c;
+    }
+
+    function bakeUpperSkyDome(img, cropHeightRatio) {
+        var c = document.createElement("canvas");
+        c.width = W;
+        c.height = GY + 24;
+        var sctx = c.getContext("2d");
+        sctx.drawImage(img, 0, 0, img.width, img.height * cropHeightRatio, 0, 0, c.width, c.height);
+        return c;
+    }
+
+    /* -------------------------------------------------------
+       2. LOAD TEXTURES ASYNCHRONOUSLY
+    ------------------------------------------------------- */
+    function loadImage(src, onReady) {
+        var img = new Image();
+        img.onload = function () {
+            onReady(img);
+            if (reducedMotion) {
+                renderFrame(2.4);
+            }
+        };
+        img.src = src;
+    }
+
+    loadImage(ASSET_PATHS.water, function (img) {
+        var tile = document.createElement("canvas");
+        tile.width = 256;
+        tile.height = 256;
+        tile.getContext("2d").drawImage(img, 0, 0, 256, 256);
+        waterPattern = ctx.createPattern(tile, "repeat");
+    });
+
+    loadImage(ASSET_PATHS.nightSky, function (img) {
+        nightSkyCache = bakeUpperSkyDome(img, 0.52);
+    });
+
+    loadImage(ASSET_PATHS.lavaColor, function (img) {
+        lavaAshSprites = [
+            bakeTexturedPuff(img, 0.06, 0.08, "rgba(76, 56, 72, 0.88)"),
+            bakeTexturedPuff(img, 0.42, 0.14, "rgba(64, 52, 68, 0.9)"),
+            bakeTexturedPuff(img, 0.22, 0.44, "rgba(86, 54, 62, 0.86)")
+        ];
+    });
+
+    loadImage(ASSET_PATHS.lavaEmission, function (img) {
+        lavaFireSprites = [
+            bakeTexturedPuff(img, 0.10, 0.10, null),
+            bakeTexturedPuff(img, 0.45, 0.18, null),
+            bakeTexturedPuff(img, 0.18, 0.46, null)
+        ];
+    });
+
+    /* -------------------------------------------------------
+       3. DETERMINISTIC TURBULENCE FIELD
+    ------------------------------------------------------- */
+    var seed = 4219;
+    function rand() {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+    }
+
+    var capPuffs = [];
+    for (var i = 0; i < 64; i++) {
+        capPuffs.push({
+            ringAngle: (i / 64) * Math.PI * 2 + (rand() - 0.5) * 0.22,
+            torusPhase: rand() * Math.PI * 2,
+            radiusScale: 0.74 + rand() * 0.56,
+            jitterX: (rand() - 0.5) * 24,
+            jitterY: (rand() - 0.5) * 18,
+            heatBias: rand(),
+            variant: i % 3,
+            rot: rand() * Math.PI * 2
+        });
+    }
+
+    var stemPuffs = [];
+    for (var j = 0; j < 40; j++) {
+        stemPuffs.push({
+            offset: j / 40,
+            sway: (rand() - 0.5) * 26,
+            size: 26 + rand() * 26,
+            freq: 2.2 + rand() * 2.5,
+            phase: rand() * Math.PI * 2,
+            variant: j % 3
+        });
+    }
+
+    var sprayDrops = [];
+    for (var k = 0; k < 44; k++) {
+        sprayDrops.push({
+            dir: k % 2 === 0 ? 1 : -1,
+            speedX: 55 + rand() * 175,
+            arcH: 22 + rand() * 68,
+            size: 16 + rand() * 34,
+            delay: rand() * 0.22
+        });
+    }
+
+    var embers = [];
+    for (var e = 0; e < 32; e++) {
+        embers.push({
+            angle: -Math.PI * (0.1 + rand() * 0.8),
+            speed: 75 + rand() * 170,
+            drift: (rand() - 0.5) * 35,
+            size: 1.2 + rand() * 2.1,
+            delay: rand() * 0.16
+        });
+    }
+
+    /* -------------------------------------------------------
+       4. MAIN RENDER PIPELINE
+    ------------------------------------------------------- */
+    function renderFrame(cycleSec) {
+        var t = (cycleSec % CYCLE) / CYCLE;
+        var fadeOut = t > 0.84 ? Math.max(0, 1 - (t - 0.84) / 0.16) : 1;
+
+        /* Authentic nuclear double-flash thermal pulse */
+        var flash1 = Math.exp(-Math.pow((t - 0.024) / 0.022, 2));
+        var flash2 = Math.exp(-Math.pow((t - 0.118) / 0.072, 2));
+        var flashIntensity = Math.min(1, (flash1 * 0.92 + flash2 * 0.96) * fadeOut);
+
+        /* Plume kinematics */
+        var riseT = Math.max(0, Math.min(1, (t - 0.03) / 0.78));
+        var easeRise = 1 - Math.pow(1 - riseT, 2.35);
+        var capY = GY - 34 - easeRise * 184;
+        var capRx = 34 + easeRise * 138;
+        var capRy = 24 + easeRise * 56;
+
+        /* 1. Real Night Sky HDRI Dome */
+        if (nightSkyCache) {
+            ctx.drawImage(nightSkyCache, 0, 0);
+            ctx.fillStyle = "rgba(8, 12, 24, 0.32)";
+            ctx.fillRect(0, 0, W, GY + 20);
+        } else {
+            var skyGrad = ctx.createLinearGradient(0, 0, 0, GY);
+            skyGrad.addColorStop(0, "#060913");
+            skyGrad.addColorStop(0.55, "#10172b");
+            skyGrad.addColorStop(1, "#18233a");
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, W, H);
+        }
+
+        /* Atmospheric thermal scatter glow */
+        var skyGlow = ctx.createRadialGradient(GX, GY - 18, 12, GX, GY - 24, 350);
+        skyGlow.addColorStop(0, "rgba(255, 224, 148, " + (0.4 + flashIntensity * 0.5).toFixed(3) + ")");
+        skyGlow.addColorStop(0.32, "rgba(232, 111, 48, " + (0.28 + flashIntensity * 0.34).toFixed(3) + ")");
+        skyGlow.addColorStop(0.68, "rgba(74, 36, 62, " + (0.22 * fadeOut).toFixed(3) + ")");
+        skyGlow.addColorStop(1, "rgba(7, 11, 20, 0)");
+        ctx.fillStyle = skyGlow;
+        ctx.fillRect(0, 0, W, GY + 20);
+
+        /* 2. Expanding Supersonic Hemispherical Shockwave Dome */
+        if (t > 0.025 && t < 0.45) {
+            var swT = (t - 0.025) / 0.425;
+            var swR = 26 + Math.pow(swT, 0.72) * 338;
+            var swA = Math.sin(swT * Math.PI) * 0.68 * fadeOut;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(GX, GY, swR, Math.PI, 0, false);
+            ctx.strokeStyle = "rgba(240, 239, 234, " + swA.toFixed(3) + ")";
+            ctx.lineWidth = 2.6 - swT * 1.4;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(GX, GY, swR * 0.94, Math.PI, 0, false);
+            ctx.strokeStyle = "rgba(72, 194, 204, " + (swA * 0.55).toFixed(3) + ")";
+            ctx.lineWidth = 5;
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        /* 3. Curved Planetary Ocean with Perspective-Mapped water-color.jpg */
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(0, GY + 16);
+        ctx.quadraticCurveTo(GX, GY - 12, W, GY + 16);
+        ctx.lineTo(W, H);
+        ctx.lineTo(0, H);
+        ctx.closePath();
+        ctx.clip();
+
+        var oceanGrad = ctx.createLinearGradient(0, GY - 12, 0, H);
+        oceanGrad.addColorStop(0, "#1d5d67");
+        oceanGrad.addColorStop(0.38, "#122f59");
+        oceanGrad.addColorStop(1, "#060c19");
+        ctx.fillStyle = oceanGrad;
+        ctx.fillRect(0, GY - 14, W, H - GY + 16);
+
+        if (waterPattern) {
+            var oceanTop = GY - 12;
+            var oceanH = H - oceanTop;
+            var strips = 26;
+            var stripH = oceanH / strips;
+
+            for (var b = 0; b < strips; b++) {
+                var p = (b + 0.5) / strips;
+                var sy = oceanTop + b * stripH;
+                var scaleX = 0.22 + p * p * 1.05;
+                var scaleY = scaleX * 0.44;
+                var wavePush = (1 / (0.2 + p)) * 38 - cycleSec * 22;
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(0, sy, W, stripH + 1);
+                ctx.clip();
+                ctx.translate(GX, sy);
+                ctx.scale(scaleX, scaleY);
+                ctx.translate(0, -wavePush);
+                ctx.globalAlpha = 0.36 + p * 0.56;
+                ctx.fillStyle = waterPattern;
+                ctx.fillRect(-GX / scaleX, wavePush, W / scaleX, (stripH + 2) / scaleY);
+                ctx.restore();
+            }
+
+            ctx.globalCompositeOperation = "multiply";
+            var colorGrade = ctx.createLinearGradient(0, oceanTop, 0, H);
+            colorGrade.addColorStop(0, "rgba(55, 163, 173, 0.65)");
+            colorGrade.addColorStop(0.45, "rgba(24, 58, 114, 0.72)");
+            colorGrade.addColorStop(1, "rgba(8, 16, 34, 0.88)");
+            ctx.fillStyle = colorGrade;
+            ctx.fillRect(0, oceanTop, W, oceanH);
+            ctx.globalCompositeOperation = "source-over";
+        }
+
+        ctx.globalCompositeOperation = "screen";
+        var waterReflect = ctx.createRadialGradient(GX, GY + 4, 8, GX, GY + 18, 270);
+        waterReflect.addColorStop(0, "rgba(255, 246, 212, " + (0.64 + flashIntensity * 0.36).toFixed(3) + ")");
+        waterReflect.addColorStop(0.32, "rgba(255, 186, 78, " + (0.4 + flashIntensity * 0.34).toFixed(3) + ")");
+        waterReflect.addColorStop(0.66, "rgba(232, 111, 48, " + (0.24 * fadeOut).toFixed(3) + ")");
+        waterReflect.addColorStop(1, "rgba(29, 93, 103, 0)");
+        ctx.fillStyle = waterReflect;
+        ctx.fillRect(0, GY - 12, W, H - GY + 14);
+        ctx.globalCompositeOperation = "source-over";
+
+        for (var wr = 0; wr < 4; wr++) {
+            var ringProgress = (t * 1.15 + wr * 0.24) % 1;
+            var rx = 46 + ringProgress * 330;
+            var ry = rx * 0.145;
+            var ra = (1 - ringProgress) * 0.56 * fadeOut;
+            ctx.beginPath();
+            ctx.ellipse(GX, GY + 10 + ringProgress * 38, rx, ry, 0, 0, Math.PI * 2);
+            ctx.strokeStyle = wr % 2 === 0
+                ? "rgba(240, 239, 234, " + ra.toFixed(3) + ")"
+                : "rgba(88, 213, 223, " + (ra * 0.92).toFixed(3) + ")";
+            ctx.lineWidth = 2 - ringProgress * 0.85;
+            ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.moveTo(0, GY + 16);
+        ctx.quadraticCurveTo(GX, GY - 12, W, GY + 16);
+        ctx.strokeStyle = "rgba(88, 213, 223, 0.58)";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        /* 4. Real Lava-Textured Rising Stem & Toroidal Mushroom Cap */
+        if (t > 0.02) {
+            var hasAshTex = lavaAshSprites.length === 3;
+            var hasFireTex = lavaFireSprites.length === 3;
+
+            /* 4a. Textured dark smoke & volcanic crust layer */
+            ctx.globalCompositeOperation = "source-over";
+
+            for (var si2 = 0; si2 < stemPuffs.length; si2++) {
+                var sp = stemPuffs[si2];
+                var u = (sp.offset + t * 0.56) % 1;
+                var py = GY + 4 - u * (GY - capY - 8);
+                var taper = 1 - Math.sin(u * Math.PI) * 0.34;
+                var px = GX + sp.sway * taper + Math.sin(t * sp.freq + sp.phase) * 8;
+                var rad = sp.size * (0.74 + u * 0.56) * (0.55 + easeRise * 0.55);
+                var ashImg = hasAshTex ? lavaAshSprites[sp.variant] : sprAshFallback;
+                ctx.globalAlpha = 0.66 * fadeOut * (0.38 + u * 0.62);
+                ctx.drawImage(ashImg, px - rad, py - rad, rad * 2, rad * 2);
+            }
+
+            for (var ci = 0; ci < capPuffs.length; ci++) {
+                var cp = capPuffs[ci];
+                var roll = cp.torusPhase + riseT * 3.1;
+                var radialFactor = 0.56 + 0.44 * Math.cos(roll);
+                var vertFactor = Math.sin(roll);
+                var cx = GX + Math.cos(cp.ringAngle) * capRx * radialFactor + cp.jitterX * easeRise;
+                var cy = capY + Math.sin(cp.ringAngle) * (capRy * 0.44) - vertFactor * (capRy * 0.62) + cp.jitterY * easeRise;
+                var cr = (28 + easeRise * 44) * cp.radiusScale;
+                var capAshImg = hasAshTex ? lavaAshSprites[cp.variant] : sprAshFallback;
+
+                ctx.globalAlpha = (0.7 + (1 - cp.heatBias) * 0.24) * fadeOut;
+                ctx.drawImage(capAshImg, cx - cr, cy - cr, cr * 2, cr * 2);
+            }
+
+            /* 4b. Additive Lava Emission Fissures & Incandescent Fire Core */
+            ctx.globalCompositeOperation = "lighter";
+
+            for (var si3 = 0; si3 < stemPuffs.length; si3++) {
+                var sp2 = stemPuffs[si3];
+                var u2 = (sp2.offset + t * 0.72) % 1;
+                var py2 = GY + 2 - u2 * (GY - capY);
+                var px2 = GX + sp2.sway * 0.42 + Math.sin(t * sp2.freq + sp2.phase) * 5;
+                var cool = Math.max(0.2, 1 - riseT * 0.52 - u2 * 0.24);
+                var rad2 = sp2.size * (0.6 + (1 - u2) * 0.45);
+                var stemFireImg = hasFireTex
+                    ? lavaFireSprites[sp2.variant]
+                    : (u2 < 0.42 ? sprWhiteHot : sprFireGold);
+                ctx.globalAlpha = cool * 0.56 * fadeOut;
+                ctx.drawImage(stemFireImg, px2 - rad2, py2 - rad2, rad2 * 2, rad2 * 2);
+            }
+
+            for (var ci2 = 0; ci2 < capPuffs.length; ci2++) {
+                var cp2 = capPuffs[ci2];
+                var roll2 = cp2.torusPhase + riseT * 3.4;
+                var radialF2 = 0.42 + 0.48 * Math.cos(roll2);
+                var vertF2 = Math.sin(roll2);
+                var cx2 = GX + Math.cos(cp2.ringAngle) * (capRx * 0.86) * radialF2 + cp2.jitterX * 0.65 * easeRise;
+                var cy2 = capY + 8 + Math.sin(cp2.ringAngle) * (capRy * 0.36) - vertF2 * (capRy * 0.48);
+                var cr2 = (24 + easeRise * 34) * cp2.radiusScale;
+                var temp = Math.max(0.14, (1 - riseT * 0.5) * (0.48 + cp2.heatBias * 0.52));
+                var fireSprite = hasFireTex
+                    ? lavaFireSprites[cp2.variant]
+                    : (temp > 0.6 ? sprWhiteHot : sprFireGold);
+
+                ctx.globalAlpha = temp * 0.62 * fadeOut;
+                ctx.drawImage(fireSprite, cx2 - cr2, cy2 - cr2, cr2 * 2, cr2 * 2);
+            }
+
+            /* Subtle Hidden Precursor Plume Lightning */
+            if (t > 0.16 && t < 0.64) {
+                var arcPulse = Math.max(0, Math.sin((t - 0.16) * 28) * Math.sin((t - 0.16) * 11));
+                if (arcPulse > 0.15) {
+                    var arcA = arcPulse * 0.62 * fadeOut;
+                    ctx.save();
+                    ctx.lineCap = "round";
+                    ctx.lineJoin = "round";
+
+                    ctx.beginPath();
+                    ctx.moveTo(GX - 20, GY - 34);
+                    ctx.lineTo(GX - 20, capY + 62);
+                    ctx.lineTo(GX - 46, capY + 34);
+                    ctx.lineTo(GX - 46, capY - 6);
+                    ctx.strokeStyle = "rgba(45, 212, 255, " + arcA.toFixed(3) + ")";
+                    ctx.lineWidth = 1.6;
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.moveTo(GX + 20, GY - 34);
+                    ctx.lineTo(GX + 20, capY + 58);
+                    ctx.lineTo(GX + 46, capY + 30);
+                    ctx.lineTo(GX + 46, capY - 6);
+                    ctx.strokeStyle = "rgba(139, 92, 246, " + arcA.toFixed(3) + ")";
+                    ctx.lineWidth = 1.6;
+                    ctx.stroke();
+
+                    ctx.strokeStyle = "rgba(45, 212, 255, " + (arcA * 0.85).toFixed(3) + ")";
+                    ctx.strokeRect(GX - 11, capY - 11, 22, 22);
+                    ctx.restore();
+                }
+            }
+
+            ctx.globalCompositeOperation = "source-over";
+        }
+
+        /* 5. Wilson Condensation Cloud Collars */
+        if (t > 0.12 && t < 0.64) {
+            var wT = (t - 0.12) / 0.52;
+            var wAlpha = Math.sin(wT * Math.PI) * 0.7 * fadeOut;
+            var wY1 = capY + 68 + wT * 14;
+            var wRx1 = 78 + wT * 96;
+
+            ctx.save();
+            ctx.globalAlpha = wAlpha;
+            var wGrad = ctx.createRadialGradient(GX, wY1, 16, GX, wY1, wRx1);
+            wGrad.addColorStop(0, "rgba(255, 246, 220, 0.74)");
+            wGrad.addColorStop(0.55, "rgba(240, 239, 234, 0.46)");
+            wGrad.addColorStop(0.85, "rgba(72, 194, 204, 0.22)");
+            wGrad.addColorStop(1, "rgba(72, 194, 204, 0)");
+            ctx.fillStyle = wGrad;
+            ctx.beginPath();
+            ctx.ellipse(GX, wY1, wRx1, 14 + wT * 10, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.ellipse(GX, wY1 - 36, wRx1 * 0.72, 9 + wT * 6, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        /* 6. Displaced Ocean Spray & Base Surge (Start of the Flood) */
+        if (t > 0.04) {
+            for (var di = 0; di < sprayDrops.length; di++) {
+                var sd = sprayDrops[di];
+                var dt = Math.max(0, Math.min(1, (t - 0.04 - sd.delay) / 0.72));
+                if (dt <= 0) continue;
+                var sx = GX + sd.dir * (24 + Math.pow(dt, 0.74) * sd.speedX);
+                var sy = GY + 4 - Math.sin(dt * Math.PI) * sd.arcH * (1 - dt * 0.25);
+                var sr = sd.size * (0.45 + dt * 0.85);
+                ctx.globalAlpha = Math.sin(dt * Math.PI) * 0.64 * fadeOut;
+                ctx.drawImage(sprMist, sx - sr, sy - sr, sr * 2, sr * 2);
+            }
+            ctx.globalAlpha = 1;
+        }
+
+        /* 7. Ballistic Embers */
+        ctx.globalCompositeOperation = "lighter";
+        for (var ei = 0; ei < embers.length; ei++) {
+            var em = embers[ei];
+            var et = Math.max(0, Math.min(1, (t - 0.04 - em.delay) / 0.65));
+            if (et <= 0 || et >= 1) continue;
+            var ex = GX + Math.cos(em.angle) * em.speed * et + em.drift * et;
+            var ey = GY - 8 + Math.sin(em.angle) * em.speed * et + 58 * et * et;
+            var ea = (1 - et) * 0.9 * fadeOut;
+            ctx.fillStyle = "rgba(255, 214, 120, " + ea.toFixed(3) + ")";
+            ctx.beginPath();
+            ctx.arc(ex, ey, em.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        /* 8. Ground Zero Blinding Thermal Flash & Anamorphic Horizon Flare */
+        if (flashIntensity > 0.01) {
+            var flareR = 76 + flashIntensity * 145;
+            ctx.globalAlpha = flashIntensity;
+            ctx.drawImage(sprWhiteHot, GX - flareR, GY - 10 - flareR, flareR * 2, flareR * 2);
+
+            var anamorphic = ctx.createLinearGradient(GX - 280, GY, GX + 280, GY);
+            anamorphic.addColorStop(0, "rgba(255, 200, 87, 0)");
+            anamorphic.addColorStop(0.35, "rgba(255, 224, 150, 0.55)");
+            anamorphic.addColorStop(0.5, "rgba(255, 255, 255, 0.96)");
+            anamorphic.addColorStop(0.65, "rgba(255, 224, 150, 0.55)");
+            anamorphic.addColorStop(1, "rgba(255, 200, 87, 0)");
+            ctx.fillStyle = anamorphic;
+            ctx.fillRect(GX - 280, GY - 3, 560, 6);
+        }
+
+        ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = 1;
+    }
+
+    function loop(now) {
+        if (!inView || document.hidden) {
+            rafId = null;
+            return;
+        }
+        var elapsed = (now - startTime) / 1000;
+        renderFrame(elapsed);
+        rafId = requestAnimationFrame(loop);
+    }
+
+    function startLoop() {
+        if (rafId !== null) return;
+        if (reducedMotion) {
+            renderFrame(2.4);
+            return;
+        }
+        rafId = requestAnimationFrame(loop);
+    }
+
+    function stopLoop() {
+        if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+    }
+
+    if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+            inView = entries[0].isIntersecting;
+            if (inView) {
+                startLoop();
+            } else {
+                stopLoop();
+            }
+        }, { threshold: 0.05 });
+        observer.observe(stage);
+    }
+
+    document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+            stopLoop();
+        } else if (inView) {
+            startLoop();
+        }
+    });
+
+    startLoop();
+})();
+</script>
 
 </body>
 </html>
